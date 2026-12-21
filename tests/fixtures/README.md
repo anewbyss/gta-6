@@ -1,0 +1,1 @@
+These `.txt` files are raw Tesseract 5 output from stat-card images we drew ourselves for testing (no game screenshots or Rockstar assets). The noise between labels and values comes from the stat bars. If you add a real screenshot test, check that you have the right to share the image first.

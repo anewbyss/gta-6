@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTA 6 companion: dashboard</title>
+<meta name="claude:search" content="Customization dashboard for a fan-made GTA 6 companion app. Shows every car the player has planned a build for, with progress through the shop route, money spent and left, and how much each stat goes up. Sunset-pink and teal garage look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.kpi{background:var(--card);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font:400 32px/1.1 Anton,Impact,sans-serif}
+.kpi span{font-size:14px;color:var(--mute)}
+.builds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
+.bcard h3{font-size:24px}
+.bcard .meta{font-size:13px;color:var(--mute)}
+.pbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--teal)}
+.gains{display:flex;flex-wrap:wrap;gap:4px}
+.gains span{font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:8px;background:light-dark(#d4f5ef,#123d39);color:var(--up)}
+.gains span.dn{background:light-dark(#ffe0e0,#4a1c22);color:var(--dn)}
+.next{font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts a,.acts button{text-decoration:none;display:inline-flex;align-items:center}
+.empty-state{background:var(--card);border-radius:14px;padding:20px;text-align:center}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <nav class="tabs" aria-label="App sections"><a href="index.html">Garage</a><a href="dashboard.html" aria-current="page">Dashboard</a><a href="finder.html">Find cars</a><a href="guide.html">Shop guide</a></nav>
+    <h1>Your builds</h1>
+    <p>Every car you've planned, how far along each route you are, and what it will do when it's finished.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="kpis" id="kpis"></div>
+  <div class="builds" id="builds"></div>
+</main>
+<footer class="wrap foot">Saved only in this browser. Fan-made and unofficial; not affiliated with Rockstar Games or Take-Two Interactive.</footer>
+<script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

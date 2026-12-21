@@ -89,3 +89,22 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .current h3{font-size:24px}
 .current .hint{margin-top:2px}
 .statin input.changed{border-color:var(--pink)}
+
+.tabs{flex-wrap:wrap}
+.scan{background:var(--card);border:2px dashed var(--pink);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.scan .btn{display:inline-flex;align-items:center;margin:0}
+.scan-res{margin-top:10px;display:grid;gap:8px}
+.scan-res .statin{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;background:var(--teal);width:0}
+.where{margin:6px 0 0;font-size:14px}
+.where b{color:var(--teal)}
+.roles{display:grid;gap:8px;margin-bottom:12px}
+.roles div{background:var(--card);border-radius:10px;padding:8px 12px}
+.roles b{display:block}
+.roles span{font-size:14px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td small{color:var(--mute)}
+.scroll{overflow-x:auto}
