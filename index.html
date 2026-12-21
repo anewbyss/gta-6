@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTA 6 companion: garage</title>
+<meta name="claude:search" content="A personal Grand Theft Auto 6 companion app. Pick or enter a car, see what each mod shop can fit to it and how each part changes Speed, Acceleration, Asphalt Handling, Off-Road Handling and Strength, then optimize a build and get a checklist of which shops to visit. Sunset-pink and teal car-garage look, like a build planner or tuning calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <nav class="tabs" aria-label="App sections"><a href="index.html" aria-current="page">Garage</a><a href="dashboard.html">Dashboard</a><a href="finder.html">Find cars</a><a href="guide.html">Shop guide</a></nav>
+    <h1>Build planner</h1>
+    <p>Pick your car, choose what you want it to be good at, and get a route of shops to visit.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" id="car-panel">
+    <h2>1. Your car</h2>
+    <div class="scan">
+      <label class="btn primary" for="scan-file">Scan a screenshot</label>
+      <input type="file" id="scan-file" accept="image/*" hidden>
+      <p class="hint">Take a screenshot of the car's stats card in the game. The app reads it on your device; the picture is never uploaded.</p>
+      <div id="scan-out" aria-live="polite"></div>
+    </div>
+    <label class="fld">Or search for your car <input id="car-q" type="search" placeholder="Type a name, maker or class, e.g. Sultan" autocomplete="off" enterkeyhint="search"></label>
+    <div class="results" id="results" role="listbox" aria-label="Matching cars"></div>
+    <label class="fld">Or browse the full list <select id="car"></select></label>
+    <div class="current"><h3 id="car-name"></h3><p class="hint" id="car-meta"></p><p class="where" id="car-where"></p></div>
+    <div id="custom" hidden>
+      <label class="fld">Name <input id="c-name" type="text" placeholder="A car that isn't listed yet" autocomplete="off"></label>
+    </div>
+    <div class="fld">Base stats <small id="stat-hint"></small></div>
+    <div class="statin" id="c-stats"></div>
+    <div class="row"><button type="button" class="btn" id="reset-stats" hidden>Reset to game stats</button></div>
+    <div class="fld">In-game rating <small>Optional. The two Rating numbers on the stats card, kept for your records.</small></div>
+    <div class="statin"><label class="fld">Road rating<input type="number" id="r-road" min="0" max="1000" step="1" inputmode="numeric"></label><label class="fld">Off-road rating<input type="number" id="r-off" min="0" max="1000" step="1" inputmode="numeric"></label></div>
+    <label class="chk"><input type="checkbox" id="ue"> I have the Ultimate Edition</label>
+    <div class="fld">Shop classes <small>Decide which specialist shops count for this car. Change them if the game treats it differently.</small><div class="chips" id="c-classes"></div></div>
+  </section>
+
+  <section class="panel" id="profile-panel">
+    <h2>2. What it can do</h2>
+    <div id="roles" class="roles"></div>
+    <div class="scroll"><table class="ranks"><thead><tr><th>Stat</th><th>Now</th><th>Class rank</th><th>Best with parts</th></tr></thead><tbody id="ranks"></tbody></table></div>
+    <p class="hint">Class rank compares the stock numbers of every car in its in-game class. "Best with parts" is the highest that stat can go with the parts in this app, if you build only for it.</p>
+  </section>
+
+  <section class="panel stats-panel" id="stats-panel">
+    <h2>3. Stats with your parts</h2>
+    <div id="bars"></div>
+    <div class="sum" id="sum"></div>
+  </section>
+
+  <section class="panel" id="goal-panel">
+    <h2>4. What should it be good at?</h2>
+    <div class="chips" id="traits"></div>
+    <div class="row">
+      <label class="fld">Budget <small>(blank = no limit)</small><input id="budget" type="number" inputmode="numeric" min="0" step="500" placeholder="No limit"></label>
+      <button class="btn primary" id="opt">Quick optimize</button>
+      <button class="btn" id="clear">Clear parts</button>
+    </div>
+    <p class="hint" id="opt-msg"></p>
+  </section>
+
+  <section class="panel" id="shops-panel">
+    <h2>5. What each shop can do for it</h2>
+    <p class="hint">Tick parts to add them. Green and red show the stat change. ≈ means guides confirm the direction but haven't published a number, so the app estimates ±0.5.</p>
+    <div id="shops"></div>
+  </section>
+
+  <section class="panel" id="tasks-panel">
+    <div class="row between"><h2>6. Your route</h2><button class="btn" id="copy">Copy plan</button></div>
+    <ol class="steps" id="steps"></ol>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  Fan-made and unofficial; not affiliated with Rockstar Games or Take-Two Interactive. Stat changes are example values guides measured on the car named next to them, so the same part can do more or less on yours. Data as of December 2026; see the README for sources.
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

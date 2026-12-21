@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTA 6 companion: shop guide</title>
+<meta name="claude:search" content="A reference chart of all 14 vehicle mod shops in Grand Theft Auto 6 and the upgrades each one offers that other shops don't. Filter by cars, motorcycles or Ultimate Edition, and use the quick finder to see which shop to visit for underglow, drift suspension, spinners or other parts. Includes a breakdown of which parts raise or lower Speed, Acceleration, Asphalt Handling, Off-Road Handling and Strength, plus each shop's body and cosmetic options. Bright sunset-pink header with shop cards that tag exclusive and specialist parts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0f22);--ink:light-dark(#1d1424,#f6eef8);--mute:light-dark(#6b5c72,#bba9c4);--pink:#ff3d7f;--teal:light-dark(#00857c,#33d1c4);--sun:#ffd23f;--card:light-dark(#fff6f9,#261832);--line:light-dark(#f1d6e1,#3d2a4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.tabs a{color:#fff;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:22px;min-height:44px;display:inline-flex;align-items:center}.tabs a[aria-current]{background:rgba(29,20,36,.85)}
+.top{background:linear-gradient(180deg,#ff3d7f 0%,#ff6a5c 70%,#ff8a4c 100%);color:#fff;padding:28px 0 26px}
+.top h1{font-size:clamp(34px,7vw,52px)}
+.top p{margin:8px 0 0;max-width:62ch;font-size:16px;color:#fff}
+.key{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:14px;font-weight:600}
+.key span{display:flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+.d-o{background:var(--sun);box-shadow:0 0 0 2px #1d1424 inset}.d-s{background:#fff}.d-b{background:rgba(255,255,255,.35)}
+</style>
+<header class="top"><div class="wrap">
+<nav class="tabs" aria-label="App sections"><a href="index.html">Garage</a><a href="dashboard.html">Dashboard</a><a href="finder.html">Find cars</a><a href="guide.html" aria-current="page">Shop guide</a></nav>
+<h1>GTA 6 mod shops: what only each one sells</h1>
+<p>Leonida has 14 specialist shops. The basics are the same everywhere, but body kits, suspension styles, wheels and interiors depend on the shop. Each card tags what's exclusive.</p>
+<div class="key">
+<span><i class="dot d-o"></i>Only at this shop</span>
+<span><i class="dot d-s"></i>Only at a few shops</span>
+<span><i class="dot d-b"></i>This shop's standard stock</span>
+</div>
+</div></header>
+
+<style>
+.finder{background:#1d1424;color:#fff;padding:20px 0}
+.finder h2{font-size:26px;color:var(--sun)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px;margin-top:12px}
+.fgrid button{all:unset;cursor:pointer;background:#2e2038;border-radius:10px;padding:10px 12px;min-height:44px;display:block}
+.fgrid button:focus-visible{outline:3px solid var(--sun)}
+.fgrid b{display:block;font-size:15px}
+.fgrid small{color:#e3c9ef;font-size:13px}
+</style>
+<section class="finder"><div class="wrap">
+<h2>Where to go for…</h2>
+<div class="fgrid" id="finder"></div>
+</div></section>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:600 15px "Work Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--pink);background:transparent;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--pink);color:#fff}
+.chips button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;padding:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;scroll-margin-top:80px}
+.card.hi{outline:3px solid var(--teal)}
+.card h3{font-size:25px}
+.meta{font-size:14px;color:var(--mute);margin:4px 0 10px}
+.ue{display:inline-block;background:var(--teal);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:6px;vertical-align:middle}
+.card ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.card li{padding:6px 10px;border-radius:8px;font-size:15px;line-height:1.4}
+.card li b{font-weight:700}
+.o{background:var(--sun);color:#1d1424}
+.s{background:light-dark(#ffe1ec,#45233a)}
+.b{background:transparent;border:1px solid var(--line)}
+.tag{font-size:12px;font-weight:700;margin-right:6px;opacity:.8}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.card h4{font:700 14px "Work Sans",sans-serif;margin:14px 0 6px;color:var(--teal)}
+.bw li{background:transparent;border-left:3px solid var(--teal);border-radius:0 8px 8px 0;padding:4px 10px}
+.bw li.na{border-left-color:var(--line);color:var(--mute)}
+</style>
+<style>
+.stats{padding:24px 0 8px}
+.stats h2{font-size:clamp(28px,5vw,40px)}
+.stats>.wrap>p{margin:6px 0 0;max-width:70ch;color:var(--mute)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;margin-top:14px}
+.stat{border:2px solid var(--pink);border-radius:14px;padding:14px}
+.stat h3{font-size:24px;color:var(--pink)}
+.stat .what{font-size:14px;color:var(--mute);margin:2px 0 8px}
+.stat ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.stat li{display:grid;grid-template-columns:3.4em 1fr;gap:8px;font-size:14.5px;line-height:1.4;align-items:start}
+.amt{font-weight:700;text-align:center;border-radius:6px;padding:1px 0;font-size:13px}
+.up{background:light-dark(#d4f5ef,#123d39);color:var(--teal)}
+.dn{background:light-dark(#ffe0e0,#4a1c22);color:light-dark(#b3261e,#ff8a80)}
+.tips{margin-top:12px;background:var(--card);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.tips b{color:var(--pink)}
+</style>
+<section class="stats" id="stats"><div class="wrap">
+<h2>What moves each stat</h2>
+<p>Every vehicle is rated out of 10 on five stats. The panel beside the shop menu shows each part's effect before you buy it. Example numbers come from specific cars, so yours will differ.</p>
+<div class="sgrid" id="sgrid"></div>
+<div class="tips"><b>Before you spend:</b> Wheel Kits change stance, suspension and tires all at once, so they can wipe out tires you bought separately. Pro Builds swap in a whole set of parts. Fitting induction at another shop removes Capri's exposed-intake bonus. Engine stages don't change Strength or asphalt grip. On electric cars, Boost becomes Electric Motor stages ($1,100–$8,800) or KERS ($6,500, recharges when you brake). Depending on the car, gas cars get nitrous, a turbo or a supercharger.</div>
+</div></section>
+
+<nav class="bar"><div class="wrap chips" id="chips"></div></nav>
+<main class="wrap"><div class="grid" id="grid"></div></main>
+
+<style>
+.every{background:var(--teal);color:#fff;padding:22px 0;margin-top:18px}
+.every h2{font-size:28px}
+.every ul{margin:10px 0 0;padding-left:20px;columns:2 260px;column-gap:28px}
+.every li{margin-bottom:6px;break-inside:avoid}
+.foot{padding:18px 0 30px;font-size:13px;color:var(--mute)}
+.foot a{color:var(--teal)}
+</style>
+<section class="every"><div class="wrap">
+<h2>The menu at every shop</h2>
+<ul>
+<li><b>Pro Builds:</b> Full Kits and Wheel Kits.</li>
+<li><b>Cosmetics:</b> Respray, Curated Wraps, Customizable Liveries, Decals, Plates. Remove Livery &amp; Stickers and Restore Finish are free.</li>
+<li><b>Bodywork slots:</b> Hood (and hood pins), Front Bumper, Rear Bumper, splitters, spoilers, Mirrors, Windows/tint, Roof, Trim, Lights, Exhaust, Accessories. What shows up depends on the car and the shop.</li>
+<li><b>Performance:</b> Full Engine, Intakes or Induction, Transmission, Boost. Suspension comes in stance and lift kits.</li>
+<li><b>Wheels:</b> Tire Style, Rim Style, Rim Colors, Calipers.</li>
+<li><b>Interior:</b> Steering Wheel, Seats, Upholstery Material, Upholstery Color, Stitching, Trim.</li>
+</ul>
+<h2 style="margin-top:18px">Also at every shop</h2>
+<ul>
+<li>Repairs. A damaged car has to be fixed before any new parts go on.</li>
+<li>Pro Builds: preset full kits matched to the vehicle type.</li>
+<li>Performance: engine, transmission and nitrous boost (about $5,000).</li>
+<li>Cosmetics: respray (about $400 to $10,000), liveries, decals and plates.</li>
+<li>Clean-up options: Remove Livery &amp; Stickers and Restore Finish.</li>
+<li>Pricier upgrades may come out of your bank account, not your character's cash.</li>
+<li>GTA+ gives 10% off at some mod shops. Rockstar hasn't said which ones.</li>
+<li>Pay 'n' Spray does repairs and basic resprays only, with no performance parts.</li>
+</ul>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+Put together in December 2026 from guides by IGGM, Mobalytics, games.gg, GTABoss, Gamertag Mythras, Spawning Point, All Things How, Skycoach and NoobFeed. Stat changes are the example values those guides measured on the car named; the same part can do more or less on another car. Wheel and steering-wheel counts come from a single guide and may change with patches. Where the guides disagree, the card says so.
+</div></footer>
+
+<script>
+{
+const shops=[
+{id:"coastal",n:"Coastal Auto Care",loc:"Southwest of Key Lento, Mariana County",sp:"Retro cars",cat:"car",it:[
+["o","Ganado Retro Build Pro Build kit for Jason's '70 Ganado (Ultimate Edition, Chapter 1)"],
+["o","21 vintage wheels and 8 vintage steering wheels"],
+["s","Raised or lowered suspension kits"],
+["b","Classic-style seats, leather or cloth upholstery, standard tires"]],
+note:"Your first mod shop. It unlocks in the mission Just a Scratch."},
+{id:"capri",n:"Capri Classic",loc:"Capri, south of Tortoise Lake, Mariana County",sp:"Muscle cars",cat:"car",it:[
+["o","American muscle body cosmetics"],
+["o","55 muscle wheels (alloy, stamped, mag, billet)"],
+["s","Muscle and Drag stance suspension"],
+["s","Crocodile leather upholstery (also at Stockyard and Vice Auto Customs)"],
+["s","Drag, muscle and vintage tires"],
+["b","8 steering wheels, muscle seats, leather"]]},
+{id:"stockyard",n:"Stockyard Speedshop",loc:"Northern Stockyard, Vice City",sp:"Hot rods",cat:"car",it:[
+["o","Classic or Angled (raked) Drag Stance suspension"],
+["o","50 hot rod wheels (alloy-stamped, classic, mag, billet)"],
+["s","Drag, muscle and vintage tires"],
+["s","Crocodile leather upholstery"],
+["b","8 steering wheels, muscle seats, leather"]]},
+{id:"whisler",n:"Whisler Motorsport",loc:"Port Gellhorn, Kelly County",sp:"Race cars",cat:"car",it:[
+["o","Instant tires, plus the widest tire range: rally, drag, performance, sport and track"],
+["o","45 racing wheels, including gravel racing wheels"],
+["o","Racing seats and racing steering wheels"],
+["s","Track suspension"],
+["s","Suede and patterned interiors"]]},
+{id:"euroform",n:"Euroform Automotive",loc:"Little Cuba, Vice City",sp:"Luxury cars",cat:"car",it:[
+["o","Most suspension styles: Drop, Street Racing, Cambered and Track"],
+["o","Luxury seats and 15 steering wheels"],
+["s","Colored exhaust backfires (also at Vice Auto Customs)"],
+["s","55 wheels including turbofan (alloy, two-piece, forged, snowflake, turbofan)"],
+["s","Suede and patterned upholstery"],
+["b","Performance, sport and track tires"]]},
+{id:"vac",n:"Vice Auto Customs",loc:"Southeastern Balsero, Vice City",sp:"Tuners",cat:"car",it:[
+["o","Drift suspension, which turns the front wheels farther for longer slides (certain drift cars only)"],
+["o","Underglow lighting in several colors"],
+["o","Exclusive colored window tints"],
+["o","Drift tires"],
+["s","Colored exhaust backfires"],
+["s","Dropped, Street Racing and Cambered suspension"],
+["b","55 tuner wheels, 13 steering wheels, tuner seats, leather, crocodile or cloth"]]},
+{id:"lowballers",n:"Lowballers Customs",loc:"Where Balsero meets Salton, Vice City",sp:"Lowriders",cat:"car",it:[
+["o","Slammed lowrider suspension"],
+["o","Spinner rims: plain, two-wing and three-wing"],
+["o","Most steering wheels of any shop (18)"],
+["s","Metal and gold bodywork trim colors (shared with Rideout)"],
+["s","Gear shifters, lowrider seats and rear plaques"],
+["s","Velvet upholstery"],
+["b","Standard and lowrider tires, exhaust tips, 55 wheels"]],
+note:"Guides disagree on interiors. One says Cross Dyed Velvet only, another says velvet or animal print."},
+{id:"vinyl",n:"Vice Vinyl",loc:"Southern Stockyard, Vice City",sp:"Wraps and liveries (any vehicle)",cat:"car",it:[
+["o","Exclusive vinyl wraps, patterns and liveries"],
+["o","10% off liveries once you reach the $500,000 BuckMe savings goal"]],
+note:"Not tied to one vehicle type. Go here for looks, not parts."},
+{id:"wasteland",n:"Wasteland Off-Road",loc:"North of Port Gellhorn, Kelly County",sp:"Off-road cars",cat:"car",it:[
+["o","Raised suspension and lift kits (One-Eyed Willie's has none)"],
+["o","Camouflage liveries and wraps"],
+["s","Sand and paddle tires (also at One-Eyed Willie's), plus rally, all-terrain and extreme"],
+["b","29 off-road wheels, 7 steering wheels, off-road seats, cloth"]]},
+{id:"dirt",n:"Dirt Merchants",loc:"South of Port Gellhorn, Kelly County",sp:"Dirt bikes",cat:"bike",it:[
+["o","Off-road, all-terrain and extreme motorcycle tires"],
+["o","All-terrain bike parts and cosmetics"],
+["b","19 wheels (spoked, custom alloy)"]]},
+{id:"twf",n:"Two Wheel Fury Motorsport",loc:"West of Southside, Vice City",sp:"Sport bikes",cat:"bike",it:[
+["o","The only motorcycle suspension upgrades: Track Racing and Street Racing"],
+["s","Standard, vintage and sport tires (also at Ledford)"],
+["b","Spoked and custom wheels"]]},
+{id:"ledford",n:"Ledford Motorcycle Workshop",loc:"Near Grayson, Lummox County",sp:"Choppers and classic American bikes",cat:"bike",it:[
+["o","Chopper and classic-bike cosmetics"],
+["s","Standard, vintage and sport tires"],
+["b","19 wheels with spoked or custom trims, repairs"]]},
+{id:"rideout",n:"Rideout Customs",loc:"Crosstown, Vice City",sp:"Donks",cat:"ue",it:[
+["o","Donk suspension, in several height tiers"],
+["o","Most wheels of any shop (62): alloy, disc, spoked, multispoke"],
+["o","14 gear shifters, side skirts and unique steering wheels"],
+["s","Exclusive metal and gold trim colors (shared with Lowballers)"],
+["s","Velvet and animal-print interiors, lowrider seats, rear plaques"],
+["b","Standard and lowrider tires, exhaust tips"]]},
+{id:"willie",n:"One-Eyed Willie's Auto Shop",loc:"Near Lake Leonida, Ambrosia",sp:"Off-road with hand-painted art",cat:"ue",it:[
+["o","Willy's Creation: a mystery livery you only see after you buy it"],
+["o","Hand-painted custom liveries"],
+["o","29 exclusive off-road wheels, including beadlock and heavy-duty"],
+["s","Sand and paddle tires, plus all-terrain and extreme"],
+["b","Off-road steering wheels and seats, cloth upholstery"]],
+note:"No suspension upgrades. For a lift kit, go to Wasteland Off-Road."}
+];
+const bw={
+coastal:["Retro Build Pro Build: the Standard tier for the '70 Ganado costs $1,535","Side-facing exhaust: $280, +0.1 Speed and +0.1 Acceleration (on Jason's Ganado)","Tow hitch on the Ganado. It can pull a jet ski trailer, but it doesn't change stats","Ganado intakes are carburetor-style, and its boost option is nitrous"],
+capri:["Exposed intakes: +0.5 to +0.6 to Acceleration and Speed. You lose this if you fit induction somewhere else","Raked Drag Stance: $5,000, can push a muscle car to 9.7 Speed","American muscle body cosmetics"],
+stockyard:["Classic or Angled Drag Stance kits",{na:"No itemized body or paint list published yet"}],
+whisler:["Interior roll cage: about $50, +0.8 Strength on supercars","Widest tire menu outside the off-road shops","Racing seats and steering wheels; suede or patterned interiors"],
+euroform:["Street Racing Setup wheel kit: $3,000, the strongest pick for road grip","Interior roll cage: about $50, +0.7 Strength on a Sultan","Carbon fiber body parts","Custom Street Racing Build Pro Build (on Yago's '90 Elegy)"],
+vac:["Drift Setup: $5,500. On a Sultan it gives −0.5 Speed, −0.8 Acceleration, −2.2 Asphalt and −2.0 Off-Road","Cambered stance kits","Brushed Gold metal paint","Colored headlights, underglow and colored window tints"],
+lowballers:["Flake Glitter Flip paints and pearlescents","Push-out and oversized rims, whitewall tires","Curb feelers, rear plaques, gear shifters","Metal and gold trim colors on the bodywork, plus exhaust tips"],
+vinyl:["About 36 exclusive wraps, according to one guide","Liveries and patterns for any vehicle"],
+wasteland:["Full bodywork menu: Hood, Front and Rear Bumper, Mirrors, Windows, Roof, Trim, Lights, Exhaust, Accessories","Heavy or reinforced bumpers: +1.0 Strength","Truck bed cages: +1.3 Strength","Snorkels: $310–$395","Lift kits: All-Terrain costs $2,000. Extreme Off-Road costs $6,000 and adds +2.4 Off-Road","Camo wraps"],
+dirt:["Bike services: Exhausts, Tires & Rims, Drive Train Servicing, Brake Bleeding, Suspension Servicing, Chains & Sprockets, Oil Changes, Tune-Ups"],
+twf:[{na:"No itemized body or paint list published yet"}],
+ledford:["Chopper and classic-bike cosmetics",{na:"No itemized list published yet"}],
+rideout:["Donk wheels, side skirts, exhaust tips","License plate covers","Brass-knuckle gear shifters","Metal and gold trim colors"],
+willie:["Single bash bar (about $465) or double (about $530–$580): +0.5 Strength per end, up to +1.0","Light bars","Hand-painted liveries and the mystery Willy's Creation"]
+};
+const stats=[
+["Speed","Top speed",[
+["+0.6","Engine Stage 4 ($7,200 on a '55 Stanier, 4.2 to 4.8)"],["+0.7","Nitrous boost ($5,000)"],["+0.6","Capri exposed intakes (+0.5 to +0.6)"],["9.7","Raked Drag Stance on muscle cars ($5,000)"],["+0.1","Side-facing exhaust ($280)"],
+["−0.5","Drift Setup"],["−0.6","Advanced off-road tires"]]],
+["Acceleration","How fast you get up to speed",[
+["+1.2","Engine Stage 4 (4.4 to 5.6)"],["+0.6","Capri exposed intakes"],["+0.3","Nitrous boost"],["+0.1","Side-facing exhaust"],["—","Transmission and turbo or supercharger. The menus list them, but no guide gives numbers yet"],
+["−0.8","Drift Setup"]]],
+["Asphalt handling","Grip and cornering on pavement",[
+["+","Lowering the suspension or a stance kit"],["+","Street Racing Setup wheel kit ($3,000)"],["+0.1","Performance or sport tires (Hawx $765, Atomic $715)"],["+","Spoilers, on some cars only"],
+["−2.2","Drift Setup (trades grip for slide)"],["−0.5","Advanced off-road tires"]]],
+["Off-road handling","Dirt, sand, grass and rough ground",[
+["+2.5","Atomic Advanced Off-Road tires ($1,030)"],["+2.4","Extreme Off-Road Lift Kit ($6,000)"],["+1.9","Paddle ($885) or All Terrain ($935) tires"],["+","Raising the suspension, All-Terrain Lift Kit ($2,000)"],["+0.4","Engine Stage 4"],
+["−2.9","Track Racing Setup wheel kit ($9,000)"],["−2.0","Drift Setup"],["−0.6","Performance or sport tires"]]],
+["Strength","How much punishment the car takes",[
+["+1.3","Truck bed cage (Wasteland)"],["+1.0","Reinforced bumpers (Wasteland)"],["+1.0","Double bash bars, +0.5 per end (One-Eyed Willie's)"],["+0.8","Roll cage, about $50 (Whisler or Euroform)"],
+["0","Engine upgrades don't change Strength"]]]
+];
+document.getElementById("sgrid").innerHTML=stats.map(([n,w,l])=>`<div class="stat"><h3>${n}</h3><div class="what">${w}</div><ul>${l.map(([a,t])=>`<li><span class="amt ${a.startsWith("−")?"dn":a==="—"||a==="0"?"":"up"}">${a}</span><span>${t}</span></li>`).join('')}</ul></div>`).join('');
+const finder=[
+["Underglow","vac","Vice Auto Customs"],["Drift setup","vac","Vice Auto Customs"],["Colored window tint","vac","Vice Auto Customs"],
+["Colored exhaust flames","euroform","Euroform or Vice Auto Customs"],["Spinner rims","lowballers","Lowballers Customs"],["Donk lift","rideout","Rideout Customs (Ultimate)"],
+["Lift kit for off-roaders","wasteland","Wasteland Off-Road"],["Camo wrap","wasteland","Wasteland Off-Road"],["Mystery hand-painted livery","willie","One-Eyed Willie's (Ultimate)"],
+["Vinyl wraps","vinyl","Vice Vinyl"],["Crocodile leather","capri","Capri, Stockyard or Vice Auto Customs"],["Racing seats and gravel wheels","whisler","Whisler Motorsport"],
+["Bike suspension","twf","Two Wheel Fury"],["Most wheel choices","rideout","Rideout (62), then 55 at five shops"],["Retro Ganado kit","coastal","Coastal Auto Care"]
+];
+const label={o:"Only here",s:"Few shops",b:"Standard"};
+const cats=[["all","All 14"],["car","Cars"],["bike","Motorcycles"],["ue","Ultimate Edition"]];
+const $=i=>document.getElementById(i);
+let cur="all";
+const card=s=>`<article class="card" id="s-${s.id}"><h3>${s.n}${s.cat==="ue"?'<span class="ue">Ultimate Edition</span>':''}</h3>
+<div class="meta">${s.sp} · ${s.loc}</div><ul>${s.it.map(([t,x])=>`<li class="${t}"><span class="tag">${label[t]}</span>${x}</li>`).join('')}</ul><h4>Body, cosmetic and part details</h4><ul class="bw">${(bw[s.id]||[]).map(x=>typeof x==="string"?`<li>${x}</li>`:`<li class="na">${x.na}</li>`).join('')}</ul>${s.note?`<div class="note">${s.note}</div>`:''}</article>`;
+function draw(){
+$("chips").innerHTML=cats.map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===cur}">${t}</button>`).join('');
+$("grid").innerHTML=shops.filter(s=>cur==="all"||s.cat===cur).map(card).join('');
+}
+$("finder").innerHTML=finder.map(([w,id,where])=>`<button data-go="${id}"><b>${w}</b><small>${where}</small></button>`).join('');
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;try{localStorage.setItem("g6cat",cur)}catch(_){}draw();});
+$("finder").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.go;
+if(!$("s-"+id)){cur="all";draw();}
+const el=$("s-"+id);document.querySelectorAll(".card.hi").forEach(c=>c.classList.remove("hi"));el.classList.add("hi");
+el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});});
+try{const c=localStorage.getItem("g6cat");if(cats.some(x=>x[0]===c))cur=c;}catch(_){}
+draw();
+addEventListener("claude:export",e=>e.detail.setRows("#grid",shops.flatMap(s=>s.it.map(([t,x])=>({Shop:s.n,Specialty:s.sp,Location:s.loc,Type:label[t],Upgrade:x})))));
+}
+</script>
+</body>
+</html>

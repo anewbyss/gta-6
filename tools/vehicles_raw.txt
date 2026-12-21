@@ -1,0 +1,186 @@
+# Class|Name|Maker|Type|Speed|Accel|Asphalt|OffRoad|Strength  (in-game vehicle log values via HTH Gaming, Dec 2026)
+Super|Dolce Vita RSX|Grotti|Custom|8.6|8.7|7|3.8|3
+Super|Dragon Gate Furia|Piccia|Custom|8.5|8.6|7.3|3.6|3
+Super|Emerus|Progen|Standard|8.3|8.3|8.4|3.4|3
+Super|Furia|Piccia|Standard|7.8|8.2|7.3|3.6|3
+Super|Gold Rope Infernus|Pegassi|Custom|8.3|8|6.6|3.6|3
+Super|Gold Rush Tempesta|Pegassi|Custom|7.6|7.8|6.9|3.8|3
+Super|'96 Infernus|Pegassi|Standard|7.1|7.3|6.5|4.3|3
+Super|Itali RSX|Grotti|Standard|7.5|8.1|7|3.8|3
+Super|Purple Drank Emerus|Progen|Custom|8.5|8.4|8.8|2.8|3
+Super|Royal Ruby Emerus|Progen|Custom|8.6|8.4|8.4|3.4|3.6
+Super|Seaspray Emerus|Progen|Custom|8.9|8.6|8.4|3.4|3.6
+Super|Tempesta|Pegassi|Standard|7.6|7.8|6.9|3.8|3
+Super|Thrax|Truffade|Standard|8.7|8.6|7.5|3.8|3
+Super|Tsunami Zorrusso|Granforma|Custom|8.3|8.6|7.3|3.8|4
+Super|Valiant Tempesta|Pegassi|Custom|7.6|7.8|6.9|3.8|3
+Super|Vitello|Pegassi|Standard|8.2|8.4|8.2|3.8|3
+Super|Zorrusso|Granforma|Standard|7.5|7.8|7.1|3.8|3
+Sports|Banshee|Bravado|Standard|6|6.3|5.8|3.8|3
+Sports|Bubblegum Growler|Pfister|Custom|5.4|6|6|3|3
+Sports|Carbonizzare|Grotti|Standard|6.3|7.1|6|3.6|3
+Sports|Class Act Comet|Pfister|Custom|8.5|8.4|6.1|4|3
+Sports|'88 Comet|Pfister|Standard|6.1|6.4|6.5|4|3.7
+Sports|Comet S2|Pfister|Standard|7.7|8|7.6|3.6|3
+Sports|Coquette|Invetero|Standard|6.1|6.8|5.5|3.9|3
+Sports|Coquette D10|Invetero|Standard|7|7.5|6.5|3.6|3
+Sports|Enforcer Coquette|Invetero|Custom|7.2|7.6|6.5|3.6|3
+Sports|Growler|Pfister|Standard|5.5|6.3|6.8|3.9|3
+Sports|Kit Car|Reynolds|Standard|6|6.5|5.5|3.5|3
+Sports|'64 Mamba GT|Declasse|Standard|6.9|7.2|6.3|3.2|3
+Sports|Neon|Pfister|Standard|7.1|7.4|5.9|3.9|3
+Sports|Schafter V12|Benefactor|Standard|6.6|6|4.5|4.5|3
+Sports|'85 Sentinel|Ubermacht|Standard|4.7|4.9|4.2|3.7|3
+Sports|Sultan|Emperor|Standard|4.9|6.1|4.4|4.5|3
+Sports|Vanessa's Growler|Pfister|Story|5.4|6.1|6.5|3.8|3
+Muscle|Bloodbath Phoenix|Imponte|Custom|6.2|6.7|3.9|4.8|3
+Muscle|'65 Buccaneer|Albany|Standard|4.2|4.1|3.2|3.9|3
+Muscle|Caliente Picador|Declasse|Custom|6.6|6.7|3.5|4.4|3
+Muscle|Cherry Bomb Chino|Dundreary|Custom|6|6.6|3.6|4.2|3
+Muscle|'65 Chino|Dundreary|Standard|3.9|4.2|3.3|4|3
+Muscle|Copperheads Gauntlet|Bravado|Custom|7.8|7.8|5.7|4.2|3
+Muscle|'64 Coquette|Invetero|Standard|5.9|5.7|3.3|4.4|3
+Muscle|Devil's Rope Gauntlet|Bravado|Custom|8.3|8.3|6.4|2.9|3.5
+Muscle|'65 Dominator|Vapid|Standard|5.1|5.6|3.7|4.5|3
+Muscle|Dominator|Vapid|Standard|5.6|6|4.4|3.9|3
+Muscle|Dominator ASP|Vapid|Standard|5.7|6.2|4.6|4.4|3
+Muscle|Dominator GT|Vapid|Standard|6.3|6.8|5.7|3.9|3
+Muscle|Firebug Dominator|Vapid|Custom|6.5|7.2|5.2|4.1|3
+Muscle|'70 Ganado|Vapid|Standard|4.7|5.3|3.6|4.5|3
+Muscle|Gauntlet Hellfire|Bravado|Standard|7.8|7.8|5.7|3.6|3
+Muscle|Jason's '70 Ganado|Vapid|Story|4.7|5.3|3.6|4.5|3
+Muscle|'77 Manana|Albany|Standard|3.7|3.6|3.4|3.2|3
+Muscle|Mountain Yosemite|Declasse|Custom|4.4|4.7|2.9|7.3|3
+Muscle|Oubliette Coquette|Invetero|Custom|6.5|6.3|3.3|4.4|3
+Muscle|'77 Phoenix|Imponte|Standard|4.3|4.7|3.4|4.3|3
+Muscle|'72 Picador|Declasse|Standard|5.1|4.8|3.4|4.4|3
+Muscle|Pink Gin Tulip|Declasse|Custom|4.6|5.4|2.6|4.8|3
+Muscle|Smush! Ganado|Vapid|Custom|4.7|5.3|3.6|4.5|3
+Muscle|Teniente Manana|Albany|Custom|4.8|5.2|4|2.6|3
+Muscle|'72 Tulip|Declasse|Standard|5.1|4.8|3.4|3.8|3
+Muscle|'78 Tulip M-100|Declasse|Standard|3.7|3.7|3.2|3.8|3
+Muscle|Twinstripe Vigero|Declasse|Custom|7.1|7.1|5.6|3.4|3
+Muscle|'74 Vamos|Declasse|Standard|4.4|3.9|3.3|3.7|3
+Muscle|Vigero ZX Convertible|Declasse|Standard|6.6|6.8|5.4|3.9|3
+Muscle|'67 Yosemite|Declasse|Standard|3.7|3.5|3.4|4.2|3
+Coupe|Akane|Declasse|Standard|4.3|5|3.5|4.3|3
+Coupe|Apoc|Ubermacht|Standard|4.8|5.4|4.3|4.1|3
+Coupe|'93 Arcturus|Dundreary|Standard|4.7|5|3.6|4.4|3
+Coupe|'85 Blista|Dinka|Standard|4.5|4.7|3.8|4.2|3
+Coupe|Blue Drake Penumbra|Maibatsu|Custom|6.3|6.9|5.7|2.6|3
+Coupe|Bourbon Windsor|Buckingham|Custom|7.3|7.3|4|4.6|4.8
+Coupe|Cousin Carlo's Akane|Declasse|Custom|4.3|5|3.5|4.3|3
+Coupe|Cypher|Ubermacht|Standard|6.5|7.2|4.9|4.5|3
+Coupe|Driveshaft Hustler|Vapid|Custom|4|5.7|3.3|3.8|3
+Coupe|'90 Elegy|Annis|Standard|5.5|6.4|4.9|3.9|3
+Coupe|8F Drafter|Obey|Standard|5.3|6.6|5|4.5|3
+Coupe|FR36|Fathom|Standard|5.3|5.8|4.2|4.5|3
+Coupe|'85 Futo|Karin|Standard|4.3|4.5|3.5|4.2|3
+Coupe|'32 Hustler|Vapid|Standard|3.2|2.7|3.3|3|3
+Coupe|'90 Lasso|Willard|Standard|4.7|4.9|3.7|4.2|3
+Coupe|Paragon|Ascot|Standard|6.2|7.2|5.8|3.9|3
+Coupe|Penumbra|Maibatsu|Standard|5.3|5.7|4.2|4.3|3
+Coupe|'97 Penumbra FF|Maibatsu|Standard|5.1|5.5|4.4|4.3|3
+Coupe|Red Hot Hustler|Vapid|Custom|4|5.4|4.1|3.6|3
+Coupe|'82 Ruiner|Imponte|Standard|4.5|4.6|3.7|4.1|3
+Coupe|Vectre|Emperor|Standard|5.6|6.5|5.1|4.5|3
+Coupe|Windsor Drop|Buckingham|Standard|6|6.9|4.7|4.3|3
+Sedan|Ghosts Exposed Parkland|Declasse|Custom|4.8|5.1|4.6|2.9|3
+Sedan|Greta|BF|Standard|4.3|4.7|4.1|4.3|3
+Sedan|Animus|Obey|Standard|4.6|5.6|4.4|4.4|3
+Sedan|Asterope GZ|Karin|Standard|4.4|4.5|3.4|4.2|3
+Sedan|Bloodless Jugular|Ocelot|Custom|7.4|8.2|6.1|2.6|3
+Sedan|Bogan|Bravado|Standard|4.2|4.1|3.3|4|3
+Sedan|'19 Buffalo|Bravado|Standard|5.5|6.4|4.7|4.4|3
+Sedan|Chavos XS|Dinka|Standard|5.2|5.7|3.9|4.2|3
+Sedan|'98 Feroci|Karin|Standard|5|5.4|4|4.5|3
+Sedan|'92 Grouse|Willard|Standard|4.1|3.8|3.1|3.6|3
+Sedan|Holdout Sungrazer|Sirius|Custom|3.8|3.8|3.3|3.4|3
+Sedan|'20 Impaler|Declasse|Standard|4.6|5.3|3.9|4.3|3
+Sedan|Intruder|Karin|Standard|5.5|5.8|3.8|4.5|3
+Sedan|Jugular|Ocelot|Standard|6.5|7.3|5.8|4.5|3
+Sedan|Lowline|Vapid|Standard|4.8|5.6|4.5|4.4|3
+Sedan|Nightlight Schafter|Benefactor|Custom|7.2|7.5|6.2|2.9|3
+Sedan|PMP 700|Schyster|Standard|5.8|6.4|4.3|4.5|3
+Sedan|Raiden|Coil|Standard|6.7|7.7|4.7|4.5|3
+Sedan|Schafter S|Benefactor|Standard|4.8|5.7|4.4|4.5|3
+Sedan|Stanier G2|Vapid|Standard|4.5|4.7|4.2|4.3|3
+Sedan|Sugoi|Dinka|Standard|5|5.8|4.3|4.3|3
+Sedan|'61 Sungrazer|Sirius|Standard|3.6|3.6|3.3|3.4|3
+Sedan|Tailgater S|Obey|Standard|4.8|5.9|4.4|4.5|3
+Sedan|Transient|Willard|Standard|4.8|5.2|3.9|4.3|3
+SUV|Aleutian|Vapid|Standard|4.3|5.1|4.3|4.8|3
+SUV|Allander|Karin|Standard|3.6|4.4|3.9|4.6|3
+SUV|Astron|Pfister|Standard|5.3|6.5|5.1|4.5|3
+SUV|Baller|Gallivanter|Standard|5.1|6.2|4.4|5|3
+SUV|Baller ST-D|Gallivanter|Standard|5.3|6.4|4.2|5|3
+SUV|Black Moth Kamacho|Canis|Custom|5.4|6.9|3|8.3|3.7
+SUV|Cavalcade XL|Albany|Standard|4.7|5.8|4.2|5|3
+SUV|Charred Toros|Pegassi|Custom|6.8|7.9|4.1|5.2|3
+SUV|Dorado|Bravado|Standard|3.7|3.6|3.1|6.7|3
+SUV|Granger|Declasse|Standard|3.6|4|3.7|4.2|3
+SUV|Gresley XT|Bravado|Standard|4.3|5.6|4|4.9|3
+SUV|Gunrunner Kamacho|Canis|Custom|5|6.2|3.3|7.2|6.2
+SUV|Jubilee|Buckingham|Standard|5.4|6.1|4.4|5.1|3
+SUV|Landstalker XL|Dundreary|Standard|4.4|5.2|3.9|5|3
+SUV|Lustrous Toros|Pegassi|Custom|6|7.1|4.8|4.5|3
+SUV|Montagne|Vapid|Standard|4|4.6|4|4.8|3
+SUV|Montagne XL|Vapid|Standard|3.8|3.7|3.5|4|3
+SUV|Pink Licorice Astron|Pfister|Custom|5.3|6.5|5.1|4.5|3
+SUV|Princess Jubilee|Buckingham|Custom|5.1|6|4.1|6.7|3
+SUV|Pubsta|Benefactor|Standard|4.7|5.5|3.9|5|3
+SUV|Rebla GTS|Ubermacht|Standard|4.7|5.8|4.5|5|3
+SUV|Toros|Pegassi|Standard|6|7|4.6|5.1|3
+Pickup|Beach Candy Bobcat|Declasse|Custom|4.3|4.8|3.2|5.1|3.2
+Pickup|Bison|Bravado|Standard|4.2|4.6|3.8|5|3
+Pickup|Bison 1800|Bravado|Standard|4|4.7|3.2|4.7|3
+Pickup|Bison 3800|Bravado|Standard|3.5|4.1|3.3|4.5|3
+Pickup|'95 Bison 900|Bravado|Standard|4.1|4.6|2.8|6.7|3
+Pickup|'84 Bobcat XL|Declasse|Standard|4.2|4.7|3.2|4.9|3.2
+Pickup|Caracara 4x4|Vapid|Standard|4.2|5.1|3.3|6.7|3
+Pickup|Contender|Karin|Standard|4.5|5.5|3.4|6.7|3
+Pickup|Cultivator Sandking|Vapid|Custom|3.7|4.9|2.9|7.2|4.2
+Pickup|Fruit Outlet Walton|Declasse|Custom|3.8|3.8|3.6|4.2|3
+Pickup|Montagne Pickup|Vapid|Standard|3.5|4.3|3.8|4.4|3
+Pickup|'86 Rancher|Declasse|Standard|3.1|3.1|3.1|6|3
+Pickup|'84 Rebel|Karin|Standard|3.8|4.4|3.4|6.5|3
+Pickup|'70 Reclaimer|Vapid|Standard|2.6|2.5|2.9|3.6|3
+Pickup|Reclaimer|Vapid|Standard|4|5.3|3.2|6.7|3
+Pickup|Riata|Vapid|Standard|4.4|5.7|3.8|6.6|3
+Pickup|Sandking XL|Vapid|Standard|3.6|4.3|3.4|4.6|3
+Pickup|Sandking XT|Vapid|Standard|3.6|4.3|3|4.6|3
+Pickup|Smuggler Caracara|Vapid|Custom|5.9|7.3|3|7.6|4.2
+Pickup|Truth & Justice Caracara|Vapid|Custom|5|6.1|2.9|8.4|6.3
+Pickup|'81 Walton|Declasse|Standard|3.8|3.8|3.6|4.2|3
+Pickup|Yosemite 1500|Declasse|Standard|4.3|4.5|3.7|4.7|3
+Off-Road|'77 BF Bandito|BF|Standard|3.6|6|3.5|7.6|3.5
+Off-Road|Blood Moon Bandito|BF|Custom|3.9|6.8|3.5|7.6|3.5
+Off-Road|Driveshaft Marshall|Vapid|Custom|3.5|4.3|2.7|7.1|3.2
+Off-Road|Venomous Marshall|Vapid|Custom|3.3|4.1|2.7|7.1|3
+Off-Road|Verus|Dinka|Standard|2.8|4.6|3.3|7.1|4
+Van|Acid Youga|Bravado|Custom|3.2|3.1|3.2|3.3|3
+Van|Bugstars Burrito|Declasse|Custom|3.4|3.8|4.4|3.3|3
+Van|Cherry Popper Boxville|Brute|Custom|2.6|2.7|2.7|3.4|3
+Van|Elven Queen Youga|Bravado|Custom|3.2|3.1|3.2|3.3|3
+Van|'78 Journey|Osprey|Standard|2.4|1.8|2.5|2.3|3
+Van|King of Swing Youga|Bravado|Custom|3|2.6|3.2|3.1|3
+Van|'83 Moocher|Willard|Standard|2.5|1.4|2.8|2.6|3
+Van|Shifter|Vapid|Standard|3.6|4.2|3.6|3.3|3
+Van|Shrimp and Save Shifter|Vapid|Custom|3.6|4.2|3.6|3.3|3
+Van|Sojourn|Bravado|Standard|4.5|4.8|3.9|4.1|3
+Van|Speedo|Vapid|Standard|3.4|3.6|3.1|3.6|3
+Van|Tropic Dawn Youga|Bravado|Custom|3.2|3.1|3.2|3.3|3
+Van|'95 Trotter|Willard|Standard|2.4|1.6|2.8|2.6|3
+Van|'79 Youga XL|Bravado|Standard|3.2|3.1|3.2|3.3|3
+Emergency|MTL Pumper|MTL|Standard|2.5|1.8|2.1|2.9|3
+Other|Boomazoom|Maibatsu|Standard|0.2|0.1|0.2|0.7|4
+Other|Speedy Boomazoom|Maibatsu|Custom|0.6|0.1|0.7|2|4
+Motorcycle|Driveshaft Sovereign|Western|Custom|6.1|6.4|5.8|3.3|4
+Motorcycle|Hung Carbon RS|Nagasaki|Custom|6.7|7.7|7.6|2.3|4
+Motorcycle|KD's SFB 1000|Nagasaki|Story|7.1|8.1|8.1|2.3|4
+Motorcycle|Magma Clifhanger|Western|Custom|4.9|5.9|5.4|7.7|4
+Motorcycle|Manchez|Maibatsu|Standard|3.9|5.8|5.2|7.7|4
+Motorcycle|Midnight Sun Avarus|LCC|Custom|3.6|4.7|4.8|2.7|4
+Motorcycle|Monarch Avarus|LCC|Custom|4.9|5.4|4.8|3.1|4
+Motorcycle|Royal Sanchez|Maibatsu|Custom|5|7.3|5.2|2.4|4
+Motorcycle|Searing Zombie Bobber|Western|Custom|5.6|6.3|5.5|3.3|4
