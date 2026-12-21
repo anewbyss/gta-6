@@ -22,9 +22,19 @@
   <section class="panel" id="car-panel">
     <h2>1. Your car</h2>
     <div class="scan">
-      <label class="btn primary" for="scan-file">Scan a screenshot</label>
+      <h3>Read the stats from a picture</h3>
+      <div class="row">
+        <label class="btn primary" for="photo-file">Take a photo of the screen</label>
+        <label class="btn" for="scan-file">Choose a screenshot or photo</label>
+      </div>
+      <input type="file" id="photo-file" accept="image/*" capture="environment" hidden>
       <input type="file" id="scan-file" accept="image/*" hidden>
-      <p class="hint">Take a screenshot of the car's stats card in the game. The app reads it on your device; the picture is never uploaded.</p>
+      <details class="tips"><summary>Tips for a clean read</summary><ul>
+        <li>Open the car's stats card in the game and fill most of the photo with it.</li>
+        <li>Hold the phone straight-on to the TV, and avoid lamps or windows reflecting in the screen.</li>
+        <li>Hold still or tap to focus first; blur is the main cause of misreads.</li>
+      </ul></details>
+      <p class="hint">The picture is read on your phone and never uploaded.</p>
       <div id="scan-out" aria-live="polite"></div>
     </div>
     <label class="fld">Or search for your car <input id="car-q" type="search" placeholder="Type a name, maker or class, e.g. Sultan" autocomplete="off" enterkeyhint="search"></label>

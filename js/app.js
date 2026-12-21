@@ -5,7 +5,6 @@ import { HOW } from './data/locations.js';
 import { fits, shopBreakdown, addPart, project, optimize, tasks, tasksText, deltaOf } from './engine.js';
 import { load, save as persist, buildFor, resolveCar } from './store.js';
 import { locationFor, ranks, roles, potential } from './profile.js';
-import { scanImage } from './ocr.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -157,53 +156,111 @@ function renderTasks() {
 
 function render() { prune(); renderProfile(); renderStats(); renderShops(); renderTasks(); save(); }
 
-// ---------- screenshot scan ----------
+// ---------- read stats from a picture (photo of the TV or a screenshot) ----------
 let scanned = null;
-function showScan(r) {
-  scanned = r;
-  if (!r.found && !r.vehicle) {
-    $('scan-out').innerHTML = '<p class="hint">Couldn\'t read any stats from that picture. Try a sharper screenshot that shows the stats card up close, or type the numbers in below.</p>';
-    return;
+const crop = { file: null, bmp: null, rot: 0, rect: null, drag: null };
+
+function drawCrop() {
+  const cv = $('crop-cv'); if (!cv || !crop.bmp) return;
+  const turned = crop.rot % 180 !== 0;
+  const W = turned ? crop.bmp.height : crop.bmp.width, H = turned ? crop.bmp.width : crop.bmp.height;
+  const scale = Math.min(1, 1200 / Math.max(W, H));
+  cv.width = Math.round(W * scale); cv.height = Math.round(H * scale);
+  const g = cv.getContext('2d');
+  g.save(); g.translate(cv.width / 2, cv.height / 2); g.rotate(crop.rot * Math.PI / 180);
+  g.drawImage(crop.bmp, -crop.bmp.width * scale / 2, -crop.bmp.height * scale / 2, crop.bmp.width * scale, crop.bmp.height * scale); g.restore();
+  if (crop.rect) {
+    const [x0, y0, x1, y1] = crop.rect.map((v, i) => v * (i % 2 ? cv.height : cv.width));
+    g.fillStyle = 'rgba(0,0,0,.55)';
+    g.fillRect(0, 0, cv.width, y0); g.fillRect(0, y1, cv.width, cv.height - y1); g.fillRect(0, y0, x0, y1 - y0); g.fillRect(x1, y0, cv.width - x1, y1 - y0);
+    g.strokeStyle = '#ffd23f'; g.lineWidth = Math.max(3, cv.width / 200); g.strokeRect(x0, y0, x1 - x0, y1 - y0);
   }
-  const label = id => STATS.find(s => s[0] === id)[1];
-  $('scan-out').innerHTML = `<div class="scan-res">
-    <div><b>${r.vehicle ? esc(r.vehicle.name) : 'Car not recognised'}</b> <small class="hint">${r.vehicle ? `${esc(r.vehicle.maker)} · ${r.vehicle.game}` : 'It will be saved as your own entry; you can name it below.'}</small></div>
-    <p class="hint">Check these against the screenshot and fix anything misread.</p>
-    <div class="statin">${STATS.map(([id]) => `<label class="fld">${label(id)}<input type="number" id="s-${id}" min="0" max="10" step="0.1" inputmode="decimal" value="${r.stats[id] ?? ''}"></label>`).join('')}
-      <label class="fld">Road rating<input type="number" id="s-road" value="${r.rating.road ?? ''}" inputmode="numeric"></label>
-      <label class="fld">Off-road rating<input type="number" id="s-roff" value="${r.rating.off ?? ''}" inputmode="numeric"></label></div>
-    <div class="row"><button type="button" class="btn primary" id="scan-use">Use these</button><button type="button" class="btn" id="scan-cancel">Cancel</button></div>
-  </div>`;
+  $('crop-hint').textContent = crop.rect ? 'Only the boxed area will be read. Drag again to redo it.' : 'Optional: drag a box around the stats card for a faster, more reliable read. Otherwise the app looks for it.';
 }
 
-$('scan-file').addEventListener('change', async e => {
-  const file = e.target.files[0]; e.target.value = '';
-  if (!file) return;
-  $('scan-out').innerHTML = '<p class="hint">Reading the screenshot on your device…</p><div class="prog"><i id="scan-prog"></i></div>';
+async function openCrop(file) {
+  const { loadBitmap } = await import('./ocr.js');
+  crop.file = file; crop.rot = 0; crop.rect = null;
+  try { crop.bmp = await loadBitmap(file); } catch { $('scan-out').innerHTML = '<p class="hint">That file couldn\'t be opened as a picture.</p>'; return; }
+  $('scan-out').innerHTML = `<div class="crop"><canvas id="crop-cv" aria-label="Your picture. Drag to mark the stats card."></canvas>
+    <p class="hint" id="crop-hint"></p>
+    <div class="row"><button type="button" class="btn primary" id="crop-read">Read stats</button>
+    <button type="button" class="btn" id="crop-rot">Rotate</button><button type="button" class="btn" id="crop-clear">Clear box</button><button type="button" class="btn" id="scan-cancel">Cancel</button></div></div>`;
+  drawCrop();
+  const cv = $('crop-cv');
+  const pos = e => { const r = cv.getBoundingClientRect(); return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))]; };
+  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); crop.drag = pos(e); });
+  cv.addEventListener('pointermove', e => {
+    if (!crop.drag) return; const [x, y] = pos(e), [a, c] = crop.drag;
+    crop.rect = [Math.min(a, x), Math.min(c, y), Math.max(a, x), Math.max(c, y)]; drawCrop();
+  });
+  const end = () => { if (crop.rect && ((crop.rect[2] - crop.rect[0]) < 0.04 || (crop.rect[3] - crop.rect[1]) < 0.04)) crop.rect = null; crop.drag = null; drawCrop(); };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+}
+
+async function readCrop() {
+  const opts = { rot: crop.rot, ...(crop.rect ? { rect: crop.rect } : {}) };
+  $('scan-out').insertAdjacentHTML('beforeend', '<div id="scan-busy"><p class="hint">Reading the picture on your phone. This can take 10 to 30 seconds…</p><div class="prog"><i id="scan-prog"></i></div></div>');
+  for (const id of ['crop-read', 'crop-rot', 'crop-clear']) $(id).disabled = true;
   try {
-    const r = await scanImage(file, VEHICLES, p => { const bar = $('scan-prog'); if (bar) bar.style.width = Math.round(p * 100) + '%'; });
+    const { scanImage } = await import('./ocr.js');
+    const r = await scanImage(crop.file, VEHICLES, p => { const bar = $('scan-prog'); if (bar) bar.style.width = Math.round(Math.min(1, p) * 100) + '%'; }, opts);
+    if (!crop.rect && r.rect && r.rect.some((v, i) => v !== [0, 0, 1, 1][i])) { crop.rect = r.rect; }
     showScan(r);
   } catch (err) {
-    $('scan-out').innerHTML = `<p class="hint">The text reader couldn't start here (${esc(err.message || 'blocked')}). It downloads once from a public CDN, which some previews block; it works on the hosted app. You can still type the numbers in below.</p>`;
+    $('scan-busy')?.remove(); for (const id of ['crop-read', 'crop-rot', 'crop-clear']) if ($(id)) $(id).disabled = false;
+    $('scan-out').insertAdjacentHTML('beforeend', `<p class="hint">The text reader couldn't start (${esc(err.message || 'blocked')}). It downloads once from a public CDN, which some previews block. It works on the hosted app. You can still type the numbers in below.</p>`);
   }
-});
+}
+
+function showScan(r) {
+  scanned = r;
+  const keep = crop.bmp ? `<div class="crop"><canvas id="crop-cv" aria-label="The area that was read"></canvas><p class="hint" id="crop-hint"></p></div>` : '';
+  if (!r.found && !r.vehicle) {
+    $('scan-out').innerHTML = keep + '<p class="hint">Couldn\'t read any stats from that picture. Try again closer up, straight-on and without glare, or drag a box around the stats card. You can also type the numbers in below.</p><div class="row"><button type="button" class="btn" id="scan-retry">Try this picture again</button></div>';
+    drawCrop(); return;
+  }
+  const label = id => STATS.find(s => s[0] === id)[1];
+  const unsure = new Set(r.unsure || []);
+  const missing = STATS.filter(([id]) => r.stats[id] == null).length;
+  $('scan-out').innerHTML = keep + `<div class="scan-res">
+    <div><b>${r.vehicle ? esc(r.vehicle.name) : 'Car not recognised'}</b> <small class="hint">${r.vehicle ? `${esc(r.vehicle.maker)} · ${r.vehicle.game}` : 'It will be saved as your own entry; you can name it below.'}</small></div>
+    <p class="hint">Check these against the screen.${unsure.size ? ' Yellow boxes are numbers the reader wasn\'t sure about.' : ''}${missing ? ` ${missing} couldn't be read; fill them in or leave them blank to keep the game's value.` : ''}</p>
+    <div class="statin">${STATS.map(([id]) => `<label class="fld">${label(id)}<input type="number" id="s-${id}" class="${unsure.has(id) ? 'unsure' : ''}" min="0" max="10" step="0.1" inputmode="decimal" value="${r.stats[id] ?? ''}"></label>`).join('')}
+      <label class="fld">Road rating<input type="number" id="s-road" value="${r.rating.road ?? ''}" inputmode="numeric"></label>
+      <label class="fld">Off-road rating<input type="number" id="s-roff" value="${r.rating.off ?? ''}" inputmode="numeric"></label></div>
+    <div class="row"><button type="button" class="btn primary" id="scan-use">Use these</button><button type="button" class="btn" id="scan-retry">Re-read with a new box</button><button type="button" class="btn" id="scan-cancel">Cancel</button></div>
+  </div>`;
+  drawCrop();
+  if ($('crop-hint')) $('crop-hint').textContent = 'Yellow box: the area that was read.';
+}
+
+for (const id of ['photo-file', 'scan-file']) {
+  $(id).addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) openCrop(f); });
+}
 
 $('scan-out').addEventListener('click', e => {
-  if (e.target.id === 'scan-cancel') { scanned = null; $('scan-out').innerHTML = ''; return; }
-  if (e.target.id !== 'scan-use' || !scanned) return;
+  const id = e.target.id;
+  if (id === 'scan-cancel') { scanned = null; crop.bmp = null; $('scan-out').innerHTML = ''; return; }
+  if (id === 'crop-rot') { crop.rot = (crop.rot + 90) % 360; crop.rect = null; drawCrop(); return; }
+  if (id === 'crop-clear') { crop.rect = null; drawCrop(); return; }
+  if (id === 'crop-read') { readCrop(); return; }
+  if (id === 'scan-retry') { const f = crop.file, rot = crop.rot; openCrop(f).then(() => { crop.rot = rot; drawCrop(); }); return; }
+  if (id !== 'scan-use' || !scanned) return;
   const read = {};
-  for (const [id] of STATS) { const v = parseFloat($('s-' + id).value); if (!Number.isNaN(v)) read[id] = Math.min(10, Math.max(0, v)); }
+  for (const [k] of STATS) { const v = parseFloat($('s-' + k).value); if (!Number.isNaN(v)) read[k] = Math.min(10, Math.max(0, v)); }
   const road = parseInt($('s-road').value, 10), off = parseInt($('s-roff').value, 10);
-  const id = scanned.vehicle ? scanned.vehicle.id : 'custom';
-  if (id === 'custom') Object.assign(st.custom, read);
+  const car = scanned.vehicle ? scanned.vehicle.id : 'custom';
+  if (car === 'custom') Object.assign(st.custom, read);
   else {
-    const game = VEHICLES.find(v => v.id === id);
-    const o = {}; for (const [k, v] of Object.entries(read)) if (v !== game[k]) o[k] = v;
-    if (Object.keys(o).length) st.ovr[id] = o; else delete st.ovr[id];
+    const game = VEHICLES.find(v => v.id === car);
+    const o = { ...(st.ovr[car] || {}) };
+    for (const [k, v] of Object.entries(read)) { if (v !== game[k]) o[k] = v; else delete o[k]; }
+    if (Object.keys(o).length) st.ovr[car] = o; else delete st.ovr[car];
   }
-  if (!Number.isNaN(road) || !Number.isNaN(off)) st.rat[id] = { ...(Number.isNaN(road) ? {} : { road }), ...(Number.isNaN(off) ? {} : { off }) };
-  scanned = null; $('scan-out').innerHTML = '';
-  selectCar(id);
+  if (!Number.isNaN(road) || !Number.isNaN(off)) st.rat[car] = { ...(st.rat[car] || {}), ...(Number.isNaN(road) ? {} : { road }), ...(Number.isNaN(off) ? {} : { off }) };
+  scanned = null; crop.bmp = null; $('scan-out').innerHTML = '';
+  selectCar(car);
 });
 
 // ---------- events ----------

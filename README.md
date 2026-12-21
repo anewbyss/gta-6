@@ -12,7 +12,7 @@ A fan-made companion web app for Grand Theft Auto VI. It's plain HTML, CSS and J
   3. Tick parts by hand, or pick traits (Top speed, Quick launch, Street grip, Off-road, Tough, Flashy), set an optional budget and press **Quick optimize**.
   4. Get a route: which shops to drive to, in map order, and what to buy at each one. There are checkboxes to tick items off and a Copy button for the plan.
   The app saves your progress in the browser's local storage.
-- **Scan a screenshot** (Garage): take a screenshot of a car's stats card in the game and the app reads the name, five stats and ratings from it. You check the numbers, then apply them. The text reader is [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache-2.0), loaded from jsDelivr the first time you scan.
+- **Read stats from a picture** (Garage): point your phone at the TV and take a photo of a car's stats card, or pick a screenshot. The app reads the car's name, five stats and ratings. You can drag a box around the card for a faster read; otherwise the app finds the card itself. It cleans up phone photos of a screen (glare, screen-pixel patterns, a tilted angle) and marks numbers it isn't sure about. You check the numbers, then apply them. The text reader is [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache-2.0), loaded from jsDelivr the first time you scan.
 - **What it can do** (Garage): plain-language roles (racer, off-roader, tank and so on), where the car ranks in its class on each stat, and the best each stat can reach with known parts.
 - **Dashboard (`dashboard.html`):** every car you've planned a build for, with route progress, money spent and still to spend, stat gains and the next stop.
 - **Find cars (`finder.html`):** where to find about 100 notable cars (Randy's Wish List, Standouts, hidden finds, restorations, free cars), searchable by car or area, each linked to the Garage.
@@ -64,7 +64,7 @@ Corrections are welcome. Please send facts in your own words (stats, prices, whi
 ## Data caveats
 
 - Car locations are leads, not guarantees: spawns can change between visits, and guides sometimes disagree. The notes are short summaries written for this app.
-- The screenshot reader has been tested on stat cards we drew ourselves, not yet on real game screenshots. If it misreads something, fix the numbers before you apply them, and please open an issue.
+- The picture reader has been tested on stat cards we drew ourselves, including simulated phone photos of a TV (angle, blur, glare, screen pattern), not yet on real game photos. If it misreads something, fix the numbers before you apply them, and please open an issue.
 
 - The vehicle list covers every land vehicle in the HTH Gaming database that has stats: 185 of its 207 entries. Missing ones include the Lipgloss Vitello, V-STR, Nightblade and Brimstone Golfer, plus boats, aircraft and bicycles, which the game doesn't rate.
 

@@ -108,3 +108,14 @@ th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line)}
 th{font-size:13px;color:var(--mute);font-weight:600}
 td small{color:var(--mute)}
 .scroll{overflow-x:auto}
+
+.scan h3{font-size:22px;margin-bottom:8px}
+.scan .row{gap:8px}
+.scan .btn{display:inline-flex;align-items:center;margin:0}
+.scan details{margin-top:8px;font-size:14px}
+.scan summary{cursor:pointer;font-weight:600;min-height:32px}
+.scan details ul{margin:4px 0 0;padding-left:20px}
+.crop{margin-top:10px}
+.crop canvas{display:block;width:100%;height:auto;border-radius:10px;touch-action:none;cursor:crosshair;background:#000}
+.crop .row{margin-top:8px}
+.statin input.unsure{border-color:var(--sun);background:light-dark(#fff8d6,#3a3214)}
