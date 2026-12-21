@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTA 6 companion: garage</title>
+<meta name="claude:search" content="A personal Grand Theft Auto 6 companion app. Pick or enter a car, see what each mod shop can fit to it and how each part changes Speed, Acceleration, Asphalt Handling, Off-Road Handling and Strength, then optimize a build and get a checklist of which shops to visit. Sunset-pink and teal car-garage look, like a build planner or tuning calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <nav class="tabs"><a href="index.html" aria-current="page">Garage</a><a href="guide.html">Shop guide</a></nav>
+    <h1>Build planner</h1>
+    <p>Pick your car, choose what you want it to be good at, and get a route of shops to visit.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" id="car-panel">
+    <h2>1. Your car</h2>
+    <div class="row">
+      <label class="fld grow">Car
+        <select id="car"></select>
+      </label>
+      <label class="chk"><input type="checkbox" id="ue"> I have the Ultimate Edition</label>
+    </div>
+    <div id="custom" hidden>
+      <label class="fld">Name <input id="c-name" type="text" placeholder="e.g. Bravado Banshee" autocomplete="off"></label>
+      <div class="fld">Class <small>(pick every one that applies)</small><div class="chips" id="c-classes"></div></div>
+      <div class="statin" id="c-stats"></div>
+      <p class="hint">Copy the five bars from the car's stats panel in the game, or from its vehicle log entry.</p>
+    </div>
+  </section>
+
+  <section class="panel stats-panel" id="stats-panel">
+    <h2>2. Stats</h2>
+    <div id="bars"></div>
+    <div class="sum" id="sum"></div>
+  </section>
+
+  <section class="panel" id="goal-panel">
+    <h2>3. What should it be good at?</h2>
+    <div class="chips" id="traits"></div>
+    <div class="row">
+      <label class="fld">Budget <small>(blank = no limit)</small><input id="budget" type="number" inputmode="numeric" min="0" step="500" placeholder="No limit"></label>
+      <button class="btn primary" id="opt">Quick optimize</button>
+      <button class="btn" id="clear">Clear parts</button>
+    </div>
+    <p class="hint" id="opt-msg"></p>
+  </section>
+
+  <section class="panel" id="shops-panel">
+    <h2>4. What each shop can do for it</h2>
+    <p class="hint">Tick parts to add them. Green and red show the stat change. ≈ means guides confirm the direction but haven't published a number, so the app estimates ±0.5.</p>
+    <div id="shops"></div>
+  </section>
+
+  <section class="panel" id="tasks-panel">
+    <div class="row between"><h2>5. Your route</h2><button class="btn" id="copy">Copy plan</button></div>
+    <ol class="steps" id="steps"></ol>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  Stat changes are example values guides measured on the car named next to them, so the same part can do more or less on yours. Data as of December 2026; see the README for sources.
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
