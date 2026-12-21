@@ -10,14 +10,18 @@ const money = n => '$' + n.toLocaleString('en-US');
 const fmt = n => (n > 0 ? '+' : '') + (Math.round(n * 10) / 10);
 
 const blankCustom = { name: '', classes: [], spd: 5, acc: 5, asp: 5, off: 5, str: 3 };
-let st = { car: VEHICLES[0].id, custom: { ...blankCustom }, ue: false, sel: [], traits: ['fast', 'grip'], budget: '', done: {} };
+let st = { car: 'sultan', custom: { ...blankCustom }, cls: {}, ue: false, sel: [], traits: ['fast', 'grip'], budget: '', done: {} };
 try { const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) st = { ...st, ...saved, custom: { ...blankCustom, ...saved.custom } }; } catch { /* storage unavailable */ }
+if (st.car !== 'custom' && !VEHICLES.some(v => v.id === st.car)) st.car = 'sultan';
+st.cls ||= {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* ignore */ } };
 
 const opts = () => ({ ue: st.ue });
-const car = () => st.car === 'custom'
+const baseCar = () => st.car === 'custom'
   ? { ...st.custom, name: st.custom.name || 'My car', classes: st.custom.classes.length ? st.custom.classes : ['sports'] }
   : VEHICLES.find(v => v.id === st.car) || VEHICLES[0];
+const car = () => { const c = baseCar(); return st.car !== 'custom' && st.cls[st.car] ? { ...c, classes: st.cls[st.car] } : c; };
+const GAME_ORDER = ['Super', 'Sports', 'Muscle', 'Coupe', 'Sedan', 'SUV', 'Pickup', 'Off-Road', 'Van', 'Motorcycle', 'Emergency', 'Other'];
 // Drop parts that no longer fit (car or edition changed).
 const prune = () => { st.sel = st.sel.filter(id => { const p = PARTS.find(x => x.id === id); return p && fits(p, car(), opts()); }); };
 
@@ -38,14 +42,26 @@ function partRow(p, chosen) {
     <span class="price">${p.cost != null ? money(p.cost) : 'Price varies'}</span></label>`;
 }
 
-function renderCarPicker() {
-  $('car').innerHTML = VEHICLES.map(v => `<option value="${v.id}">${esc(v.name)}</option>`).join('')
-    + '<option value="custom">Enter my own…</option>';
+function carOptions() {
+  const q = $('car-q').value.trim().toLowerCase();
+  const match = v => !q || `${v.name} ${v.maker} ${v.game} ${v.type}`.toLowerCase().includes(q);
+  let html = '';
+  for (const g of GAME_ORDER) {
+    const list = VEHICLES.filter(v => v.game === g && (match(v) || v.id === st.car)).sort((a, b) => a.name.replace(/^'\d+ /, '').localeCompare(b.name.replace(/^'\d+ /, '')));
+    if (list.length) html += `<optgroup label="${g}">${list.map(v => `<option value="${v.id}">${esc(v.name)}${v.type !== 'Standard' ? ` (${v.type})` : ''}</option>`).join('')}</optgroup>`;
+  }
+  $('car').innerHTML = html + '<option value="custom">Enter my own…</option>';
   $('car').value = st.car;
+}
+
+function renderCarPicker() {
+  carOptions();
+  const c = car();
+  $('car-meta').textContent = st.car === 'custom' ? 'Your own entry.' : `${c.maker} · ${c.game} · ${c.type} vehicle`;
   $('ue').checked = st.ue;
   $('custom').hidden = st.car !== 'custom';
   $('c-name').value = st.custom.name;
-  $('c-classes').innerHTML = CLASSES.map(([id, n]) => `<button type="button" data-cls="${id}" aria-pressed="${st.custom.classes.includes(id)}">${n}</button>`).join('');
+  $('c-classes').innerHTML = CLASSES.map(([id, n]) => `<button type="button" data-cls="${id}" aria-pressed="${c.classes.includes(id)}">${n}</button>`).join('');
   $('c-stats').innerHTML = STATS.map(([id, n]) => `<label class="fld">${n}<input type="number" id="c-${id}" min="0" max="10" step="0.1" inputmode="decimal" value="${st.custom[id]}"></label>`).join('');
 }
 
@@ -100,11 +116,14 @@ function render() { prune(); renderStats(); renderShops(); renderTasks(); save()
 $('car').addEventListener('change', e => { st.car = e.target.value; st.done = {}; renderCarPicker(); render(); });
 $('ue').addEventListener('change', e => { st.ue = e.target.checked; render(); });
 $('c-name').addEventListener('input', e => { st.custom.name = e.target.value; save(); });
+$('car-q').addEventListener('input', carOptions);
 $('c-classes').addEventListener('click', e => {
   const b = e.target.closest('[data-cls]'); if (!b) return;
-  const id = b.dataset.cls; const cl = st.custom.classes;
-  st.custom.classes = cl.includes(id) ? cl.filter(x => x !== id) : [...cl, id];
-  b.setAttribute('aria-pressed', st.custom.classes.includes(id)); render();
+  const id = b.dataset.cls; const cl = car().classes;
+  const next = cl.includes(id) ? cl.filter(x => x !== id) : [...cl, id];
+  if (!next.length) return;
+  if (st.car === 'custom') st.custom.classes = next; else st.cls[st.car] = next;
+  b.setAttribute('aria-pressed', next.includes(id)); render();
 });
 $('c-stats').addEventListener('input', e => {
   const id = e.target.id.slice(2); const v = parseFloat(e.target.value);

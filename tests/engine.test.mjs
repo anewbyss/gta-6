@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SHOPS } from '../js/data/shops.js';
+import { SHOPS, CLASSES } from '../js/data/shops.js';
 import { PARTS, TRAITS } from '../js/data/parts.js';
 import { VEHICLES } from '../js/data/vehicles.js';
-import { fits, specialists, shopBreakdown, addPart, project, optimize, tasks, tasksText } from '../js/engine.js';
+import { isBike, fits, specialists, shopBreakdown, addPart, project, optimize, tasks, tasksText } from '../js/engine.js';
 
 const sultan = VEHICLES.find(v => v.id === 'sultan');
 const bike = { name: 'Test bike', classes: ['dirtbike'], spd: 5, acc: 5, asp: 4, off: 5, str: 2 };
@@ -64,6 +64,16 @@ test('optimize respects budget and conflicts', () => {
   const groups = sel.map(id => PARTS.find(p => p.id === id).group);
   assert.equal(new Set(groups).size, groups.length);
   assert.ok(!(groups.includes('wheelkit') && (groups.includes('tires') || groups.includes('susp'))));
+});
+
+test('vehicle data is complete and maps to known classes', () => {
+  const known = CLASSES.map(c => c[0]);
+  assert.ok(VEHICLES.length >= 180, `only ${VEHICLES.length} vehicles`);
+  for (const v of VEHICLES) {
+    for (const k of ['spd', 'acc', 'asp', 'off', 'str']) assert.ok(v[k] >= 0 && v[k] <= 10, `${v.name} ${k}`);
+    assert.ok(v.classes.length && v.classes.every(c => known.includes(c)), v.name);
+  }
+  assert.ok(VEHICLES.every(v => !isBike(v) || shopBreakdown(v, SHOPS, PARTS, {}).length), 'every bike has a shop');
 });
 
 test('optimize never picks the drift setup for speed', () => {

@@ -22,17 +22,17 @@
   <section class="panel" id="car-panel">
     <h2>1. Your car</h2>
     <div class="row">
-      <label class="fld grow">Car
-        <select id="car"></select>
-      </label>
-      <label class="chk"><input type="checkbox" id="ue"> I have the Ultimate Edition</label>
+      <label class="fld grow">Search <input id="car-q" type="search" placeholder="Name, maker or class" autocomplete="off"></label>
+      <label class="fld grow">Car <select id="car"></select></label>
     </div>
+    <p class="hint" id="car-meta"></p>
+    <label class="chk"><input type="checkbox" id="ue"> I have the Ultimate Edition</label>
     <div id="custom" hidden>
-      <label class="fld">Name <input id="c-name" type="text" placeholder="e.g. Bravado Banshee" autocomplete="off"></label>
-      <div class="fld">Class <small>(pick every one that applies)</small><div class="chips" id="c-classes"></div></div>
+      <label class="fld">Name <input id="c-name" type="text" placeholder="e.g. a car that isn't listed yet" autocomplete="off"></label>
       <div class="statin" id="c-stats"></div>
-      <p class="hint">Copy the five bars from the car's stats panel in the game, or from its vehicle log entry.</p>
+      <p class="hint">Copy the five bars from the car's stats panel in the game.</p>
     </div>
+    <div class="fld">Shop classes <small>Decide which specialist shops count for this car. Change them if the game treats it differently.</small><div class="chips" id="c-classes"></div></div>
   </section>
 
   <section class="panel stats-panel" id="stats-panel">
